@@ -1,0 +1,1 @@
+{"framework":"nextjs","buildCommand":"cd dashboard && npm run build","outputDirectory":"dashboard/out","env":{"NEXT_PUBLIC_DEMO_MODE":"true"}}

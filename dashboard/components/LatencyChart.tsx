@@ -1,0 +1,2 @@
+type Props={baseline:number;canary:number}
+export function LatencyChart({baseline,canary}:Props){const width=(n:number)=>`${Math.min(n*3,100)}%`;return <article><p>P95 LATENCY</p><div className="bars"><div><span>Baseline</span><b style={{width:width(baseline)}}/><em>{baseline} ms</em></div><div><span>Canary</span><b className="canary" style={{width:width(canary)}}/><em>{canary} ms</em></div></div><small>{baseline?(((canary-baseline)/baseline)*100).toFixed(1):0}% P95 change</small></article>}

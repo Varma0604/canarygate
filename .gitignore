@@ -1,0 +1,16 @@
+# Runtime and local state
+.env
+*.db
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# JavaScript dependencies and build products
+node_modules/
+.next/
+out/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/

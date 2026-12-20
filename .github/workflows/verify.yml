@@ -1,0 +1,30 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  control-plane-tests:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: control-plane } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+  replayer:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: replayer } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.22' }
+      - run: go vet ./...
+      - run: go test -race ./...
+  dashboard-build:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: dashboard } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm install
+      - run: npm run build

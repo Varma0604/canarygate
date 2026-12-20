@@ -1,0 +1,3 @@
+'use client'
+import {useState} from 'react'
+export function RunTriggerForm(){const [status,setStatus]=useState('');async function trigger(){setStatus('Creating sample shadow run…');const url=process.env.NEXT_PUBLIC_API_URL||'http://localhost:8000';const response=await fetch(`${url}/runs`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({service:'demo-api',baseline_p50_ms:8,baseline_p95_ms:12,canary_p50_ms:9,canary_p95_ms:13,total:100,status_mismatches:0,diffs:[]})});setStatus(response.ok?'Run submitted — refresh to view it.':'Could not submit run.')}return <div className="trigger"><button onClick={trigger}>Trigger Shadow Run</button><small>{status}</small></div>}

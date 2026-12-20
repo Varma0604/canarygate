@@ -1,0 +1,19 @@
+name: CanaryGate release gate
+description: Replay a workload against baseline and canary APIs, then fail a PR on a blocked gate.
+inputs:
+  baseline-url: { required: true }
+  canary-url: { required: true }
+  workload: { required: true }
+  control-plane-url: { required: true }
+  service: { required: false, default: api }
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v5
+      with: { go-version: '1.22' }
+    - shell: bash
+      run: |
+        report="$(cd "$GITHUB_ACTION_PATH/../replayer" && go run . -baseline '${{ inputs.baseline-url }}' -canary '${{ inputs.canary-url }}' -workload '${{ inputs.workload }}')"
+        result="$(echo "$report" | jq --arg service '${{ inputs.service }}' '. + {service:$service}' | curl -fsS -X POST '${{ inputs.control-plane-url }}/runs' -H 'content-type: application/json' -d @-)"
+        echo "$result" | jq .
+        test "$(echo "$result" | jq -r .decision)" = "APPROVE" || { echo 'CanaryGate blocked this release'; exit 1; }
